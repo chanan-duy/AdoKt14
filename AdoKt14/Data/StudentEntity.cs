@@ -33,4 +33,5 @@ public class StudentEntity
 	public DateTime EnrollmentDate { get; set; }
 
 	public ICollection<CourseEntity> Courses { get; set; } = new List<CourseEntity>();
+	public ICollection<StudentCourseEntity> StudentCourses { get; set; } = new List<StudentCourseEntity>();
 }

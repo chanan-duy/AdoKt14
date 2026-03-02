@@ -50,6 +50,23 @@ namespace AdoKt14.Migrations
                     b.ToTable("courses");
                 });
 
+            modelBuilder.Entity("AdoKt14.Data.StudentCourseEntity", b =>
+                {
+                    b.Property<int>("FkStudentId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("fk_student_id");
+
+                    b.Property<int>("FkCourseId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("fk_course_id");
+
+                    b.HasKey("FkStudentId", "FkCourseId");
+
+                    b.HasIndex("FkCourseId");
+
+                    b.ToTable("student_courses", (string)null);
+                });
+
             modelBuilder.Entity("AdoKt14.Data.StudentEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -120,21 +137,6 @@ namespace AdoKt14.Migrations
                     b.ToTable("teachers");
                 });
 
-            modelBuilder.Entity("student_courses", b =>
-                {
-                    b.Property<int>("fk_student_id")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("fk_course_id")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("fk_student_id", "fk_course_id");
-
-                    b.HasIndex("fk_course_id");
-
-                    b.ToTable("student_courses");
-                });
-
             modelBuilder.Entity("AdoKt14.Data.CourseEntity", b =>
                 {
                     b.HasOne("AdoKt14.Data.TeacherEntity", "Teacher")
@@ -146,19 +148,33 @@ namespace AdoKt14.Migrations
                     b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("student_courses", b =>
+            modelBuilder.Entity("AdoKt14.Data.StudentCourseEntity", b =>
                 {
-                    b.HasOne("AdoKt14.Data.CourseEntity", null)
-                        .WithMany()
-                        .HasForeignKey("fk_course_id")
+                    b.HasOne("AdoKt14.Data.CourseEntity", "Course")
+                        .WithMany("StudentCourses")
+                        .HasForeignKey("FkCourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AdoKt14.Data.StudentEntity", null)
-                        .WithMany()
-                        .HasForeignKey("fk_student_id")
+                    b.HasOne("AdoKt14.Data.StudentEntity", "Student")
+                        .WithMany("StudentCourses")
+                        .HasForeignKey("FkStudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("AdoKt14.Data.CourseEntity", b =>
+                {
+                    b.Navigation("StudentCourses");
+                });
+
+            modelBuilder.Entity("AdoKt14.Data.StudentEntity", b =>
+                {
+                    b.Navigation("StudentCourses");
                 });
 
             modelBuilder.Entity("AdoKt14.Data.TeacherEntity", b =>

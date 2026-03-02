@@ -33,4 +33,5 @@ public class CourseEntity
 	public TeacherEntity? Teacher { get; set; }
 
 	public ICollection<StudentEntity> Students { get; set; } = new List<StudentEntity>();
+	public ICollection<StudentCourseEntity> StudentCourses { get; set; } = new List<StudentCourseEntity>();
 }

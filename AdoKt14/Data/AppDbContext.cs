@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
 	public DbSet<TeacherEntity> Teachers { get; set; }
 	public DbSet<StudentEntity> Students { get; set; }
 	public DbSet<CourseEntity> Courses { get; set; }
+	public DbSet<StudentCourseEntity> StudentCourses { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
@@ -25,19 +26,22 @@ public class AppDbContext : DbContext
 		modelBuilder.Entity<CourseEntity>()
 			.HasMany(c => c.Students)
 			.WithMany(s => s.Courses)
-			.UsingEntity<Dictionary<string, object>>(
-				"student_courses",
+			.UsingEntity<StudentCourseEntity>(
 				right => right
-					.HasOne<StudentEntity>()
-					.WithMany()
-					.HasForeignKey("fk_student_id")
+					.HasOne(sc => sc.Student)
+					.WithMany(s => s.StudentCourses)
+					.HasForeignKey(sc => sc.FkStudentId)
 					.OnDelete(DeleteBehavior.Cascade),
 				left => left
-					.HasOne<CourseEntity>()
-					.WithMany()
-					.HasForeignKey("fk_course_id")
+					.HasOne(sc => sc.Course)
+					.WithMany(c => c.StudentCourses)
+					.HasForeignKey(sc => sc.FkCourseId)
 					.OnDelete(DeleteBehavior.Cascade),
-				join => { join.HasKey("fk_student_id", "fk_course_id"); });
+				join =>
+				{
+					join.ToTable("student_courses");
+					join.HasKey(sc => new { sc.FkStudentId, sc.FkCourseId });
+				});
 
 		modelBuilder.Entity<TeacherEntity>()
 			.HasIndex(t => t.Email)
