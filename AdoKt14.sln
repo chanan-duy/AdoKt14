@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdoKt14", "AdoKt14\AdoKt14.csproj", "{FF3873AF-DFF7-4DCA-B40F-345B8CF6929C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FF3873AF-DFF7-4DCA-B40F-345B8CF6929C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF3873AF-DFF7-4DCA-B40F-345B8CF6929C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF3873AF-DFF7-4DCA-B40F-345B8CF6929C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF3873AF-DFF7-4DCA-B40F-345B8CF6929C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
